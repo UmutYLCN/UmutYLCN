@@ -1,0 +1,158 @@
+{
+  "username": "UmutYLCN",
+  "shortName": "UMUT",
+  "role": "Computer Engineering Student • iOS, Full-Stack & AI Engineer",
+  "location": "Istanbul, Turkey",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "fit": "contain",
+    "crop": {
+      "left": 0.25,
+      "top": 0.15,
+      "width": 0.68,
+      "height": 0.72
+    },
+    "bgThreshold": 24
+  },
+  "about": [
+    {
+      "message": "feat: building AI-powered apps & UpCampus",
+      "date": "today",
+      "ref": "HEAD -> main"
+    },
+    {
+      "message": "learn: agentic workflows, LLMs & SwiftUI architecture",
+      "date": "this week"
+    },
+    {
+      "message": "ship: released blackboard-sync & arcmeter macOS widget",
+      "date": "last month"
+    },
+    {
+      "message": "init: first commit on GitHub",
+      "date": "2019"
+    }
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "UIKit",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Claude",
+    "OpenAI",
+    "AGY",
+    "Higgsfield",
+    "Blender",
+    "React",
+    "Next.js",
+    "Node.js",
+    "GSAP",
+    "Three.js",
+    "Vite",
+    "Tailwind",
+    "Postgres",
+    "Docker",
+    "Figma",
+    "Git",
+    "Vercel",
+    "HTML"
+  ],
+  "projects": [
+    {
+      "name": "arcmeter",
+      "url": "https://github.com/UmutYLCN/arcmeter",
+      "description": "macOS desktop widget tracking live AI usage quotas for Claude, Codex, and AGY.",
+      "language": "Swift",
+      "languageColor": "#F05138",
+      "tags": ["SwiftUI", "macOS", "Widget"]
+    },
+    {
+      "name": "blackboard-sync",
+      "url": "https://github.com/UmutYLCN/blackboard-sync",
+      "description": "Automatically mirrors Blackboard course files, calendars, and announcements locally.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["Python", "Automation", "NotebookLM"]
+    },
+    {
+      "name": "digital-logic-portfolio",
+      "url": "https://github.com/UmutYLCN/digital-logic-portfolio",
+      "description": "Progressive digital circuit designs in Logisim Evolution, from basic gates to an 8-bit CPU.",
+      "language": "Logisim",
+      "languageColor": "#E1141A",
+      "tags": ["Digital Logic", "8-bit CPU", "Hardware"]
+    },
+    {
+      "name": "dil-atlasi",
+      "url": "https://github.com/UmutYLCN/dil-atlasi",
+      "description": "Cognitive SLA study roadmap and practice web app for English and French.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["JavaScript", "SLA", "Web App"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@UmutYLCN",
+      "url": "https://github.com/UmutYLCN",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "umut-yalcin",
+      "url": "https://linkedin.com/in/umut-yalcin",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "dev.umutyalcin",
+      "url": "mailto:dev.umutyalcin@gmail.com",
+      "icon": "email"
+    },
+    {
+      "label": "Repos",
+      "handle": "all projects",
+      "url": "https://github.com/UmutYLCN?tab=repositories",
+      "icon": "code"
+    }
+  ],
+  "themes": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "avatarShades": [
+        "#F1E2DD",
+        "#FAE1DC",
+        "#F7C6BF",
+        "#F29D94",
+        "#EC6B63",
+        "#E1141A",
+        "#B80E14",
+        "#7A070B"
+      ]
+    },
+    "dark": {
+      "card": "#09090B",
+      "border": "#202024",
+      "text": "#F5F5F7",
+      "secondary": "#8E8E93",
+      "squares": ["#151518", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "avatarShades": [
+        "#151518",
+        "#3D0A0E",
+        "#5A0D12",
+        "#821116",
+        "#B31319",
+        "#E1141A",
+        "#FF5A5E",
+        "#FFA3A6"
+      ]
+    }
+  }
+}
