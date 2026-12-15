@@ -488,7 +488,7 @@
           <rect x="916" y="78" width="328" height="68" rx="10" fill="#151518" stroke="#202024" stroke-width="1.2" />
           <rect x="928" y="92" width="6" height="40" rx="3" fill="#E1141A" />
           <text x="944" y="103" class="mono" font-size="11.5" font-weight="400" fill="#8E8E93">Total Contributions</text>
-          <text x="944" y="125" class="mono" font-size="18" font-weight="700" fill="#F5F5F7">1,355</text>
+          <text x="944" y="125" class="mono" font-size="18" font-weight="700" fill="#F5F5F7">1,356</text>
           <text x="1230" y="125" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">Dec 14, 2025 – Dec 15, 2026</text>
         </g>
       
