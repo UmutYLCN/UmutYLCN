@@ -25,22 +25,13 @@ const dataPath = path.join(__dirname, "data", "github.json");
 const cardsDir = path.join(__dirname, "cards");
 
 function buildReadme(config) {
-  const picture = (baseName, alt, widthAttr) => [
-    `<picture>`,
-    `  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg" />`,
-    `  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg" />`,
-    `  <img alt="${esc(alt)}" src="profile/cards/${baseName}-dark.svg" width="${widthAttr}" />`,
-    `</picture>`,
-  ].join("\n");
+  const picture = (baseName, alt, widthAttr) =>
+    `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg" /><img alt="${esc(alt)}" src="profile/cards/${baseName}-dark.svg" width="${widthAttr}" /></picture>`;
 
   const projectPair = (a, b) => [
     `<p align="center">`,
-    `  <a href="${esc(a.url)}">`,
-    picture(`project-${a._idx}`, `${a.name}: ${a.description}`, "49%"),
-    `  </a>`,
-    `  <a href="${esc(b.url)}">`,
-    picture(`project-${b._idx}`, `${b.name}: ${b.description}`, "49%"),
-    `  </a>`,
+    `  <a href="${esc(a.url)}">${picture(`project-${a._idx}`, `${a.name}: ${a.description}`, "49%")}</a>`,
+    `  <a href="${esc(b.url)}">${picture(`project-${b._idx}`, `${b.name}: ${b.description}`, "49%")}</a>`,
     `</p>`,
   ].join("\n");
 
@@ -77,12 +68,9 @@ function buildReadme(config) {
     projectPair(indexedProjects[2], indexedProjects[3]),
     ``,
     `<p align="center">`,
-    ...config.links.map((link, idx) =>
-      [
-        `  <a href="${esc(link.url)}">`,
-        picture(`link-${idx + 1}`, `${link.label}: ${link.handle}`, "23%"),
-        `  </a>`,
-      ].join("\n")
+    ...config.links.map(
+      (link, idx) =>
+        `  <a href="${esc(link.url)}">${picture(`link-${idx + 1}`, `${link.label}: ${link.handle}`, "23%")}</a>`
     ),
     `</p>`,
     ``,
