@@ -106,12 +106,15 @@ async function main() {
   }
 
   const avatarFullPath = path.resolve(rootDir, config.avatar.path);
-  const avatarGrid = await buildAvatarGrid(
-    avatarFullPath,
-    config.avatar.crop,
-    config.avatar.bgThreshold ?? 24,
-    config.avatar.fit ?? "cover"
-  );
+  const numShades = Math.max(1, (config.themes.dark?.avatarShades?.length ?? 8) - 1);
+  const avatarGrid = await buildAvatarGrid(avatarFullPath, {
+    size: config.avatar.gridSize ?? 60,
+    cropCfg: config.avatar.crop,
+    bgThreshold: config.avatar.bgThreshold ?? 24,
+    fit: config.avatar.fit ?? "cover",
+    vignette: config.avatar.vignette ?? 0,
+    numShades,
+  });
 
   await mkdir(cardsDir, { recursive: true });
 

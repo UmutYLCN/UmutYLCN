@@ -37,22 +37,39 @@ export function renderHeader(config, theme, mode, avatarGrid) {
   const shades = theme.avatarShades;
   const gridMatrix = mode === "dark" ? avatarGrid.dark : avatarGrid.light;
 
-  // 40x40 portrait on left
+  // N x N portrait on left inside 360x360 area
+  const gridN = avatarGrid.size;
   const avX = 36;
   const avY = 30;
-  const sqSize = 8;
-  const sqPitch = 9; // 40*9 - 1 = 359px
-  const avatarRects = [];
-  for (let y = 0; y < avatarGrid.size; y += 1) {
-    for (let x = 0; x < avatarGrid.size; x += 1) {
-      const lvl = gridMatrix[y][x];
-      const bucket = Math.min(19, Math.floor(((x + y) / 78) * 19));
-      const rx = avX + x * sqPitch;
-      const ry = avY + y * sqPitch;
-      avatarRects.push(
-        `<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="2" fill="${shades[lvl]}" class="av av-${bucket}" />`
-      );
+  const sqPitch = 360 / gridN;
+  const sqSize = Number((sqPitch * 0.85).toFixed(2));
+  const sqRx = Number((sqSize * 0.22).toFixed(2));
+  const maxCoordSum = Math.max(1, (gridN - 1) * 2);
+
+  // Group rects by (waveBucket, shadeLevel) to keep SVG compact and animation smooth
+  const groups = new Map();
+  for (let y = 0; y < gridN; y += 1) {
+    for (let x = 0; x < gridN; x += 1) {
+      const lvl = Math.min(shades.length - 1, gridMatrix[y][x]);
+      const bucket = Math.min(19, Math.floor(((x + y) / maxCoordSum) * 19));
+      const key = `${bucket}:${lvl}`;
+      const rx = Number((avX + x * sqPitch).toFixed(2));
+      const ry = Number((avY + y * sqPitch).toFixed(2));
+      let list = groups.get(key);
+      if (!list) {
+        list = [];
+        groups.set(key, list);
+      }
+      list.push(`<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="${sqRx}"/>`);
     }
+  }
+
+  const avatarGroups = [];
+  for (const [key, rects] of groups.entries()) {
+    const [bucket, lvl] = key.split(":");
+    avatarGroups.push(
+      `<g class="av av-${bucket}" fill="${shades[Number(lvl)]}">${rects.join("")}</g>`
+    );
   }
 
   // Name 5x7 bitmap on right
@@ -115,10 +132,15 @@ export function renderHeader(config, theme, mode, avatarGrid) {
     .join("\n");
 
   const styles = `
-    .av, .nm { transform-box: fill-box; transform-origin: center; }
+    .nm { transform-box: fill-box; transform-origin: center; }
     @media (prefers-reduced-motion: no-preference) {
-      ${makeDropOrPopCss("av-pop", 20, 4, 10)}
-      .av { animation: av-pop 12s ease-in-out infinite; }
+      @keyframes av-fade {
+        0%, 4% { opacity: 1; }
+        10% { opacity: 0.06; }
+        20%, 96% { opacity: 1; }
+        100% { opacity: 1; }
+      }
+      .av { animation: av-fade 12s ease-in-out infinite; }
       ${avatarDelays}
       ${nameKeyframes}
       ${colDelays}
@@ -138,7 +160,7 @@ export function renderHeader(config, theme, mode, avatarGrid) {
 
   const body = `
     <rect x="26" y="20" width="379" height="379" rx="12" fill="${theme.squares[0]}" opacity="0.45" stroke="${theme.border}" stroke-width="1" />
-    ${avatarRects.join("\n    ")}
+    ${avatarGroups.join("\n    ")}
 
     <rect x="424" y="24" width="808" height="269" rx="12" fill="${theme.squares[0]}" opacity="0.32" stroke="${theme.border}" stroke-width="1" />
     ${nameRects.join("\n    ")}

@@ -1,26 +1,40 @@
 import sharp from "sharp";
 
 /**
- * Loads avatar.jpg, crops tightly around the face, resizes to 40x40,
- * flood-fills the plain background from border pixels -> shade 0 (empty),
- * and quantizes foreground face/hair/neck pixels into shades 1..7.
+ * Loads avatar.jpg, crops tightly around the subject, sharpens & resizes to size x size,
+ * optionally attenuates outer corner bokeh (vignette), removes plain/transparent background
+ * -> shade 0, and quantizes foreground pixels into shades 1..numShades.
  */
-export async function buildAvatarGrid(avatarPath, cropCfg = {}, bgThreshold = 24, fit = "cover") {
-  const size = 40;
+export async function buildAvatarGrid(
+  avatarPath,
+  {
+    size = 60,
+    cropCfg = {},
+    bgThreshold = 24,
+    fit = "cover",
+    vignette = 0,
+    numShades = 10,
+  } = {}
+) {
   const img = sharp(avatarPath);
   const meta = await img.metadata();
   const srcW = meta.width ?? 460;
   const srcH = meta.height ?? 460;
 
-  const left = Math.max(0, Math.round((cropCfg.left ?? 0.36) * srcW));
-  const top = Math.max(0, Math.round((cropCfg.top ?? 0.15) * srcH));
-  const width = Math.min(srcW - left, Math.round((cropCfg.width ?? 0.40) * srcW));
-  const height = Math.min(srcH - top, Math.round((cropCfg.height ?? 0.40) * srcH));
+  const left = Math.max(0, Math.round((cropCfg.left ?? 0.335) * srcW));
+  const top = Math.max(0, Math.round((cropCfg.top ?? 0.275) * srcH));
+  const width = Math.min(srcW - left, Math.round((cropCfg.width ?? 0.27) * srcW));
+  const height = Math.min(srcH - top, Math.round((cropCfg.height ?? 0.2025) * srcH));
 
   const { data } = await img
     .extract({ left, top, width, height })
     .ensureAlpha()
-    .resize(size, size, { fit, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .sharpen({ sigma: 0.9 })
+    .resize(size, size, {
+      fit,
+      kernel: sharp.kernel.lanczos3,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
     .raw()
     .toBuffer({ resolveWithObject: true });
 
@@ -84,14 +98,14 @@ export async function buildAvatarGrid(avatarPath, cropCfg = {}, bgThreshold = 24
     }
   }
 
-  // Stretch foreground luminance percentiles (5%..95%) for sharp facial contrast
+  // Stretch foreground luminance percentiles (3%..97%) for sharp facial contrast
   const fgLums = pixels
     .map((p, idx) => (isBg[idx] ? null : p.lum))
     .filter((v) => v !== null)
     .sort((a, b) => a - b);
 
-  const minLum = fgLums[Math.floor(fgLums.length * 0.04)] ?? 20;
-  const maxLum = fgLums[Math.floor(fgLums.length * 0.96)] ?? 220;
+  const minLum = fgLums[Math.floor(fgLums.length * 0.03)] ?? 20;
+  const maxLum = fgLums[Math.floor(fgLums.length * 0.97)] ?? 220;
   const span = Math.max(1, maxLum - minLum);
 
   const gridLight = [];
@@ -107,12 +121,22 @@ export async function buildAvatarGrid(avatarPath, cropCfg = {}, bgThreshold = 24
         rowD.push(0);
         continue;
       }
-      const norm = Math.max(0, Math.min(1, (pixels[idx].lum - minLum) / span));
-      // Light mode: darker pixels (hair/eyes/beard/shirt) -> higher shade index (6..7),
-      // skin highlights -> lower shade index (1..3)
-      const lightLevel = Math.max(1, Math.min(7, Math.round((1 - norm) * 6) + 1));
-      // Dark mode: flipped so bright face highlights glow (6..7) and dark shadows recede (1..3)
-      const darkLevel = Math.max(1, Math.min(7, Math.round(norm * 6) + 1));
+      let norm = Math.max(0, Math.min(1, (pixels[idx].lum - minLum) / span));
+
+      // Gentle outer edge vignette to quiet corner night bokeh while keeping face & hand bright
+      if (vignette > 0) {
+        const dx = (x / Math.max(1, size - 1) - 0.48) / 0.52;
+        const dy = (y / Math.max(1, size - 1) - 0.56) / 0.56;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0.62) {
+          const t = Math.min(1, (dist - 0.62) / 0.55);
+          norm *= 1 - vignette * t * t;
+        }
+      }
+
+      const maxIdx = Math.max(1, numShades);
+      const lightLevel = Math.max(1, Math.min(maxIdx, Math.round((1 - norm) * (maxIdx - 1)) + 1));
+      const darkLevel = Math.max(1, Math.min(maxIdx, Math.round(norm * (maxIdx - 1)) + 1));
       rowL.push(lightLevel);
       rowD.push(darkLevel);
     }

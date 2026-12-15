@@ -5,14 +5,16 @@
   "location": "Istanbul, Turkey",
   "avatar": {
     "path": "profile/avatar.jpg",
-    "fit": "contain",
+    "gridSize": 60,
+    "fit": "cover",
     "crop": {
-      "left": 0.25,
-      "top": 0.15,
-      "width": 0.68,
-      "height": 0.72
+      "left": 0.335,
+      "top": 0.275,
+      "width": 0.27,
+      "height": 0.2025
     },
-    "bgThreshold": 24
+    "bgThreshold": 24,
+    "vignette": 0.45
   },
   "about": [
     {
@@ -128,13 +130,16 @@
       "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
       "avatarShades": [
         "#F1E2DD",
-        "#FAE1DC",
-        "#F7C6BF",
-        "#F29D94",
-        "#EC6B63",
+        "#FCECE8",
+        "#F9D6CE",
+        "#F5B8AF",
+        "#F0948A",
+        "#EA6B63",
         "#E1141A",
-        "#B80E14",
-        "#7A070B"
+        "#BA1015",
+        "#930B10",
+        "#6B070B",
+        "#420406"
       ]
     },
     "dark": {
@@ -145,13 +150,16 @@
       "squares": ["#151518", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
       "avatarShades": [
         "#151518",
-        "#3D0A0E",
-        "#5A0D12",
-        "#821116",
-        "#B31319",
+        "#24080A",
+        "#3B0A0D",
+        "#560D12",
+        "#751016",
+        "#9A1218",
+        "#C41319",
         "#E1141A",
-        "#FF5A5E",
-        "#FFA3A6"
+        "#F8484D",
+        "#FF7A7E",
+        "#FFB5B7"
       ]
     }
   }
