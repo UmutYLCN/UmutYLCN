@@ -479,6 +479,7 @@
     <rect x="862.0" y="104.0" width="12" height="12" rx="3" fill="#151518" class="cal-sq cw-25" />
     <rect x="862.0" y="119.5" width="12" height="12" rx="3" fill="#151518" class="cal-sq cw-25" />
     <rect x="862.0" y="135.0" width="12" height="12" rx="3" fill="#151518" class="cal-sq cw-25" />
+    <rect x="862.0" y="150.5" width="12" height="12" rx="3" fill="#151518" class="cal-sq cw-25" />
 
     <text x="738" y="246" text-anchor="end" class="mono" font-size="11" fill="#8E8E93">Less</text>
     <rect x="746" y="236" width="12" height="12" rx="3" fill="#151518" /><rect x="763" y="236" width="12" height="12" rx="3" fill="#5A0D12" /><rect x="780" y="236" width="12" height="12" rx="3" fill="#9A1218" /><rect x="797" y="236" width="12" height="12" rx="3" fill="#E1141A" /><rect x="814" y="236" width="12" height="12" rx="3" fill="#FF5A5E" />
@@ -490,7 +491,7 @@
           <rect x="928" y="92" width="6" height="40" rx="3" fill="#E1141A" />
           <text x="944" y="103" class="mono" font-size="11.5" font-weight="400" fill="#8E8E93">Total Contributions</text>
           <text x="944" y="125" class="mono" font-size="18" font-weight="700" fill="#F5F5F7">1,386</text>
-          <text x="1230" y="125" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">Dec 21, 2025 – Dec 22, 2026</text>
+          <text x="1230" y="125" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">Dec 21, 2025 – Dec 23, 2026</text>
         </g>
       
     
