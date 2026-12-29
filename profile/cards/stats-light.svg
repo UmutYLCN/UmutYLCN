@@ -73,7 +73,7 @@
       <rect x="64" y="155" width="62" height="16" rx="4" fill="#E1141A" class="stat-blk sb-7" />
       <rect x="64" y="134" width="62" height="16" rx="4" fill="#E1141A" class="stat-blk sb-8" />
       <rect x="64" y="113" width="62" height="16" rx="4" fill="#9A0B10" class="stat-blk sb-9" />
-      <text x="95" y="99" text-anchor="middle" class="mono stat-val sv-0" font-size="16" font-weight="700" fill="#1E0B0C">1,164</text>
+      <text x="95" y="99" text-anchor="middle" class="mono stat-val sv-0" font-size="16" font-weight="700" fill="#1E0B0C">1,166</text>
       <text x="95" y="348" text-anchor="middle" class="mono" font-size="12.5" font-weight="400" fill="#7A5E5A">Commits</text>
     
     
@@ -104,7 +104,7 @@
       <rect x="504" y="281" width="62" height="16" rx="4" fill="#F08A80" class="stat-blk sb-13" />
       <rect x="504" y="260" width="62" height="16" rx="4" fill="#E1141A" class="stat-blk sb-14" />
       <rect x="504" y="239" width="62" height="16" rx="4" fill="#9A0B10" class="stat-blk sb-15" />
-      <text x="535" y="225" text-anchor="middle" class="mono stat-val sv-4" font-size="16" font-weight="700" fill="#1E0B0C">13</text>
+      <text x="535" y="225" text-anchor="middle" class="mono stat-val sv-4" font-size="16" font-weight="700" fill="#1E0B0C">14</text>
       <text x="535" y="348" text-anchor="middle" class="mono" font-size="12.5" font-weight="400" fill="#7A5E5A">Repos</text>
     
   
